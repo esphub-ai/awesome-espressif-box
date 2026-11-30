@@ -1,0 +1,13 @@
+{
+  "id": "3d8aba1a-0186-4bb5-bba3-0eb1e51dcdbe",
+  "name": "ESP32-S3-BOX-3 LVGL Demo",
+  "description": "Run the official Espressif ESP-BSP LVGL music player demo on the ESP32-S3-BOX-3 capacitive touch display with EspHub OTA support.",
+  "boards": [
+    "espressif/esp32-s3-box-3"
+  ],
+  "upstream": "https://github.com/espressif/esp-bsp/tree/f41dbaa49e8943cf273abcd74297341d3791a869/examples/display_lvgl_demos",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "espressif"
+}
