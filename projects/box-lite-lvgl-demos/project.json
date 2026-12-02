@@ -1,7 +1,7 @@
 {
   "id": "f8aacc49-79f7-47a6-b8ee-cd7b660c6797",
   "name": "ESP32-S3-BOX-Lite LVGL Demo",
-  "description": "Run the official Espressif ESP-BSP LVGL music player demo on the ESP32-S3-BOX-Lite display with EspHub OTA support.",
+  "description": "EspHub port of espressif/esp-bsp (commit f41dbaa4) for Espressif ESP32-S3-BOX-Lite. Run the official Espressif ESP-BSP LVGL music player demo on the ESP32-S3-BOX-Lite display with EspHub OTA support.",
   "boards": [
     "espressif/esp32-s3-box-lite"
   ],
