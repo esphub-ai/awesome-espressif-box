@@ -1,0 +1,27 @@
+{
+  "id": "d7a75f1e-f84e-4c1d-8369-16849bcdb2af",
+  "name": "ESP-BOX MP3 Audio Player",
+  "description": "EspHub port of espressif/esp-box (commit aae1b7a6) for Espressif ESP32-S3-BOX-3 and Espressif ESP32-S3-BOX-Lite. Play bundled MP3 tracks from the SPIFFS storage partition with an LVGL playback UI featuring track selection, play/pause, previous/next controls, and volume adjustment. Supports the onboard I2S speaker and automatic USB UAC headset output (when connected via a powered USB host port on BOX-3).",
+  "boards": [
+    "espressif/esp32-s3-box-3",
+    "espressif/esp32-s3-box-lite"
+  ],
+  "upstream": "https://github.com/espressif/esp-box/tree/aae1b7a6d193d968cf53e42f291a60c4ca1c622c/examples/mp3_demo",
+  "tags": [
+    "example",
+    "audio"
+  ],
+  "author_id": "espressif",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/paused-track2.png"
+    },
+    {
+      "file": "images/track-dropdown.png"
+    }
+  ]
+}

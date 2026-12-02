@@ -1,0 +1,12 @@
+{
+  "app_slot_size": 6160384,
+  "partitions": [
+    {
+      "label": "assets",
+      "type": "data",
+      "subtype": "spiffs",
+      "size": 8388608,
+      "image": true
+    }
+  ]
+}

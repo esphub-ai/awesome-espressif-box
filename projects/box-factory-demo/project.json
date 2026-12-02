@@ -1,0 +1,29 @@
+{
+  "id": "cccf4df6-2dc1-4956-8995-3b0e61477a11",
+  "name": "ESP-BOX Factory Demo",
+  "description": "EspHub port of espressif/esp-box (commit aae1b7a6) for Espressif ESP32-S3-BOX-3 and Espressif ESP32-S3-BOX-Lite. Official Espressif ESP-BOX factory demo featuring offline voice wake word and command recognition (ESP-SR), smart device control UI, MP3 media player, environmental/radar sensor monitor (BOX-3 Sensor Dock), and ESP RainMaker cloud integration. Local offline voice commands, media playback, and sensors work standalone; cloud smart-home control requires pairing via the ESP RainMaker mobile app.",
+  "boards": [
+    "espressif/esp32-s3-box-3",
+    "espressif/esp32-s3-box-lite"
+  ],
+  "upstream": "https://github.com/espressif/esp-box/tree/aae1b7a6d193d968cf53e42f291a60c4ca1c622c/examples/factory_demo",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "espressif",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/voice-command.png"
+    },
+    {
+      "file": "images/device-ctrl.png"
+    },
+    {
+      "file": "images/media-player.png"
+    }
+  ]
+}

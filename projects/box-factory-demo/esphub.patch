@@ -1,0 +1,103 @@
+diff --git a/components/bsp/CMakeLists.txt b/components/bsp/CMakeLists.txt
+index 4cacbe6..aa33eb2 100644
+--- a/components/bsp/CMakeLists.txt
++++ b/components/bsp/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-string(REGEX MATCH "factory_demo" PROJECT_IS_FACTORY_DEMO "${PROJECT_DIR}")
++string(REGEX MATCH "factory[-_]demo" PROJECT_IS_FACTORY_DEMO "${PROJECT_DIR}/$ENV{EH_PROJECT_DIR}")
+ 
+ if(EXISTS ${PROJECT_DIR}/sdkconfig)
+     message(STATUS "use sdkconfig")
+@@ -40,7 +40,7 @@ set(requires "driver" "fatfs")
+ set(priv_requires "esp-box${box_alias}")
+ 
+ if (PROJECT_IS_FACTORY_DEMO AND COMPILER_TARGET_IS_ESP_BOX_3)
+-    list(APPEND priv_requires "aht20" "at581x")
++    list(APPEND priv_requires "espressif__aht20" "espressif__at581x")
+     list(APPEND bsp_src "src/boards/esp32_bsp_sensor.c")
+ else()
+     list(APPEND bsp_src "src/boards/esp32_bsp_no_sensor.c")
+diff --git a/examples/factory_demo/main/app/app_wifi.c b/examples/factory_demo/main/app/app_wifi.c
+index 5d3591c..a851d2a 100644
+--- a/examples/factory_demo/main/app/app_wifi.c
++++ b/examples/factory_demo/main/app/app_wifi.c
+@@ -18,6 +18,7 @@
+ #include <nvs.h>
+ #include <nvs_flash.h>
+ 
++#include "eh_agent.h"
+ #include <wifi_provisioning/manager.h>
+ #include <wifi_provisioning/scheme_ble.h>
+ 
+@@ -107,9 +108,15 @@ static void event_handler(void *arg, esp_event_base_t event_base,
+             ui_net_config_update_cb(UI_NET_EVT_PROV_CRED_FAIL, NULL);
+             break;
+         }
+-        case WIFI_PROV_CRED_SUCCESS:
++        case WIFI_PROV_CRED_SUCCESS: {
+             ESP_LOGI(TAG, "Provisioning successful");
++            wifi_config_t prov_cfg = {0};
++            if (esp_wifi_get_config(WIFI_IF_STA, &prov_cfg) == ESP_OK && prov_cfg.sta.ssid[0] != '\0') {
++                eh_wifi_add((const char *)prov_cfg.sta.ssid, (const char *)prov_cfg.sta.password, false);
++            }
++            memset(&prov_cfg, 0, sizeof(prov_cfg));
+             break;
++        }
+         case WIFI_PROV_END:
+             ESP_LOGI(TAG, "Provisioning end");
+             /* De-initialize manager once provisioning is finished */
+@@ -209,7 +216,10 @@ void app_wifi_init(void)
+     esp_netif_init();
+ 
+     /* Initialize the event loop */
+-    ESP_ERROR_CHECK(esp_event_loop_create_default());
++    esp_err_t loop_err = esp_event_loop_create_default();
++    if (loop_err != ESP_OK && loop_err != ESP_ERR_INVALID_STATE) {
++        ESP_ERROR_CHECK(loop_err);
++    }
+     wifi_event_group = xEventGroupCreate();
+ 
+     /* Register our event handler for Wi-Fi, IP and Provisioning related events */
+@@ -222,6 +232,22 @@ void app_wifi_init(void)
+     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+ 
++    /* Seed station credentials from EspHub if not yet configured by RainMaker. */
++    {
++        wifi_config_t existing_cfg = {0};
++        if (esp_wifi_get_config(WIFI_IF_STA, &existing_cfg) == ESP_OK && existing_cfg.sta.ssid[0] == '\0') {
++            eh_wifi_config_t nets[EH_WIFI_MAX];
++            int n = eh_wifi_list(nets, EH_WIFI_MAX);
++            if (n > 0 && nets[0].ssid[0] != '\0') {
++                strncpy((char *)existing_cfg.sta.ssid, nets[0].ssid, sizeof(existing_cfg.sta.ssid) - 1);
++                strncpy((char *)existing_cfg.sta.password, nets[0].password, sizeof(existing_cfg.sta.password) - 1);
++                ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
++                ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &existing_cfg));
++            }
++            memset(nets, 0, sizeof(nets));
++        }
++    }
++
+ #if CONFIG_BSP_BOARD_ESP32_S3_BOX_3
+     wifi_config_t wifi_cfg;
+     ESP_ERROR_CHECK(esp_wifi_get_config(WIFI_IF_STA, &wifi_cfg));
+diff --git a/examples/factory_demo/main/main.c b/examples/factory_demo/main/main.c
+index cfb9d93..3d43afe 100644
+--- a/examples/factory_demo/main/main.c
++++ b/examples/factory_demo/main/main.c
+@@ -91,13 +91,8 @@ static esp_err_t audio_mute_function(AUDIO_PLAYER_MUTE_SETTING setting)
+ void app_main(void)
+ {
+     ESP_LOGI(TAG, "Compile time: %s %s", __DATE__, __TIME__);
+-    /* Initialize NVS. */
+-    esp_err_t err = nvs_flash_init();
+-    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        err = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(err);
++    /* EspHub already initialized NVS; never erase shared NVS. */
++    ESP_ERROR_CHECK(nvs_flash_init());
+     ESP_ERROR_CHECK(settings_read_parameter_from_nvs());
+ 
+ #if !SR_RUN_TEST && MEMORY_MONITOR

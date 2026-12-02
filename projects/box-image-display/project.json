@@ -1,0 +1,26 @@
+{
+  "id": "1a81d8c3-110f-4575-9c57-763402839339",
+  "name": "ESP-BOX Image Display",
+  "description": "EspHub port of espressif/esp-box (commit aae1b7a6) for Espressif ESP32-S3-BOX-3 and Espressif ESP32-S3-BOX-Lite. Browse and display PNG, BMP, GIF, and SJPG images stored in the on-board SPIFFS storage partition using LVGL with touch navigation on BOX-3 and button navigation on BOX-Lite.",
+  "boards": [
+    "espressif/esp32-s3-box-3",
+    "espressif/esp32-s3-box-lite"
+  ],
+  "upstream": "https://github.com/espressif/esp-box/tree/aae1b7a6d193d968cf53e42f291a60c4ca1c622c/examples/image_display",
+  "tags": [
+    "example"
+  ],
+  "author_id": "espressif",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/emoji-tongue.png"
+    },
+    {
+      "file": "images/initial-list.png"
+    }
+  ]
+}
