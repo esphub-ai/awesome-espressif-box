@@ -1,5 +1,5 @@
 {
-  "id": "bc144b88-1ef2-4836-92e8-97e35ed39c98",
+  "id": "a75642a4-3cf4-4cd9-aace-cf740ed79418",
   "name": "XiaoZhi AI Voice Assistant",
   "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for Espressif ESP32-S3-BOX-3 and Espressif ESP32-S3-BOX-Lite. Open-source AI voice assistant featuring LVGL 320x240 display UI, offline wake word detection (WakeNet9), full-duplex audio codec support (ES8311/ES7210 on BOX-3, ES8156/ES7243E on BOX-Lite), device-side AEC on BOX-3, and WebSocket/MQTT voice streaming. Requires binding the device to a XiaoZhi server account at xiaozhi.me (or a self-hosted XiaoZhi server) for AI voice conversation.",
   "boards": [
@@ -20,5 +20,6 @@
     {
       "file": "images/standby-dark.png"
     }
-  ]
+  ],
+  "sync_metadata": false
 }
