@@ -1,0 +1,3 @@
+dependencies:
+  xiaozhi_box:
+    path: "${EH_PROJECT_DIR}/xiaozhi_box"

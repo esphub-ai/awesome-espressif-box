@@ -1,0 +1,3 @@
+dependencies:
+  box_3_usb_camera:
+    path: "${EH_PROJECT_DIR}/box_3_usb_camera"

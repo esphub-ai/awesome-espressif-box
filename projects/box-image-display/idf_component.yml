@@ -1,0 +1,3 @@
+dependencies:
+  box_image_display:
+    path: "${EH_PROJECT_DIR}/box_image_display"

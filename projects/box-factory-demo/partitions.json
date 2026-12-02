@@ -1,0 +1,31 @@
+{
+  "app_slot_size": 4063232,
+  "partitions": [
+    {
+      "label": "fctry",
+      "type": "data",
+      "subtype": "nvs",
+      "size": 24576
+    },
+    {
+      "label": "sec_cert",
+      "type": "data",
+      "subtype": "0x3f",
+      "size": 12288
+    },
+    {
+      "label": "storage",
+      "type": "data",
+      "subtype": "spiffs",
+      "size": 2228224,
+      "image": true
+    },
+    {
+      "label": "model",
+      "type": "data",
+      "subtype": "spiffs",
+      "size": 8220672,
+      "image": true
+    }
+  ]
+}

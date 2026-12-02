@@ -1,0 +1,26 @@
+{
+  "id": "94e05e51-d107-4735-a5a8-e6f2b7d3a302",
+  "name": "ESP32-S3-BOX-3 USB UVC Camera Display",
+  "description": "EspHub port of espressif/esp-box (commit aae1b7a6) for Espressif ESP32-S3-BOX-3. Stream MJPEG frames from an external USB UVC webcam over USB Host, decode them in software to RGB565, and display live video on the 320x240 LCD with resolution switching via the BOOT button. Requires an external USB UVC camera connected through a powered USB host port (such as the ESP32-S3-BOX-3 Dock).",
+  "boards": [
+    "espressif/esp32-s3-box-3"
+  ],
+  "upstream": "https://github.com/espressif/esp-box/tree/aae1b7a6d193d968cf53e42f291a60c4ca1c622c/examples/usb_camera_lcd_display",
+  "tags": [
+    "example",
+    "camera"
+  ],
+  "author_id": "espressif",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/waiting-camera.png"
+    },
+    {
+      "file": "images/resolution-switch.png"
+    }
+  ]
+}

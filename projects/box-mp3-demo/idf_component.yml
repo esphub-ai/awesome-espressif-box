@@ -1,0 +1,3 @@
+dependencies:
+  box_mp3_demo:
+    path: "${EH_PROJECT_DIR}/box_mp3_demo"
