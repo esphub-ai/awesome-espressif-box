@@ -9,7 +9,7 @@ EspHub projects and firmware examples for Espressif ESP-BOX series.
 
 ## Projects
 
-7 projects (11 board targets):
+8 projects (12 board targets):
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ EspHub projects and firmware examples for Espressif ESP-BOX series.
 | `box-image-display` | ESP-BOX Image Display | `espressif/esp32-s3-box-3`, `espressif/esp32-s3-box-lite` |
 | `box-lite-lvgl-demos` | ESP32-S3-BOX-Lite LVGL Demo | `espressif/esp32-s3-box-lite` |
 | `box-mp3-demo` | ESP-BOX MP3 Audio Player | `espressif/esp32-s3-box-3`, `espressif/esp32-s3-box-lite` |
+| `claude-desktop-buddy` | Claude Desktop Buddy | `espressif/esp32-s3-box-3` |
 | `xiaozhi` | XiaoZhi AI Voice Assistant | `espressif/esp32-s3-box-3`, `espressif/esp32-s3-box-lite` |
 
 ## Return to EspHub Bootloader

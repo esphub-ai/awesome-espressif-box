@@ -1,0 +1,5 @@
+dependencies:
+  espressif/cjson:
+    version: "1.7.19~2"
+  espressif/esp-box-3:
+    version: "^3.2"
