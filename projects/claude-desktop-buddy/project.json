@@ -1,5 +1,5 @@
 {
-  "id": "00000000-0000-4000-8000-000000000001",
+  "id": "d42e027f-28ca-4f94-85b5-80a021173c76",
   "name": "Claude Desktop Buddy",
   "description": "EspHub port of espressif/esp-desktop-buddy (commit b6bac05d) for Espressif ESP32-S3-BOX-3 and M5Stack Chain DualKey. Connects to Claude Desktop (Developer Mode -> Hardware Buddy) over Bluetooth Low Energy Nordic UART Service, or to Codex Desktop via community BLE buddy bridges. Displays live session status, BLE pairing passkeys, and permission approval prompts with hardware approve/deny buttons and character-pack storage on ESP32-S3-BOX-3.",
   "boards": [
